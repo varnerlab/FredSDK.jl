@@ -1,4 +1,4 @@
-name = "FredAPI"
+name = "FredSDK"
 uuid = "d9bedd26-f847-4972-b871-e049ba70493b"
 version = "0.1.0"
 authors = ["Jeffrey Varner"]
@@ -13,5 +13,5 @@ TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 [compat]
 julia = "1.10"
 HTTP = "1"
-JSON = "1"
+JSON = "0.21.4, 1"
 DataFrames = "1"

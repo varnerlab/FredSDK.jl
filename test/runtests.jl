@@ -1,6 +1,6 @@
 using Test
 using InteractiveUtils
-using FredAPI
+using FredSDK
 
 # the test key (the demo key of FRED) and the base URL, shared by every test file -
 const KEY = "abcdefghijklmnopqrstuvwxyz123456";

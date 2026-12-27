@@ -1,4 +1,4 @@
-# FRED API connection settings for FredAPI.
+# FRED API connection settings for FredSDK.
 #
 # 1. Copy this file to Configuration.toml, in this folder.
 # 2. In Configuration.toml, replace the text between the quotes on the apikey

@@ -1,9 +1,9 @@
 using Documenter
-using FredAPI
+using FredSDK
 
-DocMeta.setdocmeta!(FredAPI, :DocTestSetup, :(using FredAPI); recursive = true)
+DocMeta.setdocmeta!(FredSDK, :DocTestSetup, :(using FredSDK); recursive = true)
 
-const REPOSITORY = "github.com/varnerlab/fred-sdk.git"
+const REPOSITORY = "github.com/varnerlab/FredSDK.jl.git"
 const HAS_COMMIT = success(pipeline(
     `git rev-parse --verify HEAD`;
     stdout = devnull,
@@ -11,18 +11,18 @@ const HAS_COMMIT = success(pipeline(
 ))
 
 makedocs(;
-    modules = [FredAPI],
-    sitename = "FredAPI.jl",
+    modules = [FredSDK],
+    sitename = "FredSDK.jl",
     authors = "Jeffrey Varner",
     # A brand-new local checkout has no HEAD until its first commit. Omitting
     # source links in that one case keeps local documentation previews working.
-    repo = HAS_COMMIT ? Remotes.GitHub("varnerlab", "fred-sdk") : "",
+    repo = HAS_COMMIT ? Remotes.GitHub("varnerlab", "FredSDK.jl") : "",
     remotes = HAS_COMMIT ? Dict() : nothing,
     format = Documenter.HTML(;
         prettyurls = get(ENV, "CI", "false") == "true",
-        canonical = "https://varnerlab.github.io/fred-sdk",
+        canonical = "https://varnerlab.github.io/FredSDK.jl",
         edit_link = "main",
-        repolink = "https://github.com/varnerlab/fred-sdk",
+        repolink = "https://github.com/varnerlab/FredSDK.jl",
     ),
     pages = [
         "Home" => "index.md",

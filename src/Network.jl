@@ -33,7 +33,7 @@ function api(endpoint::Type{T}, request_url::String;
 
     # the request headers tell the server who is calling, and which format we want back -
     headers = Pair{String,String}[
-        "User-Agent" => "FredAPI.jl", # identifies the client
+        "User-Agent" => "FredSDK.jl", # identifies the client
         "Accept" => "application/json" # the format (media type) that we want for the response body
     ];
 

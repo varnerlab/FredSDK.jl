@@ -1,8 +1,8 @@
-# FredAPI.jl
+# FredSDK.jl
 
-FRED (Federal Reserve Economic Data) is the database of economic data of the Federal Reserve Bank of St. Louis, and the FRED API is the web service that returns that data. FredAPI is a Julia package that calls the FRED API.
+FRED (Federal Reserve Economic Data) is the database of economic data of the Federal Reserve Bank of St. Louis, and the FRED API is the web service that returns that data. FredSDK is a Julia package that calls the FRED API.
 
-This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. By using FredAPI, you agree to the [FRED® API Terms of Use](https://fred.stlouisfed.org/docs/api/terms_of_use.html).
+This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. By using FredSDK, you agree to the [FRED® API Terms of Use](https://fred.stlouisfed.org/docs/api/terms_of_use.html).
 
 FRED organizes its data with five kinds of objects:
 
@@ -12,15 +12,15 @@ FRED organizes its data with five kinds of objects:
 - A release is a set of series that one or more sources publish together, such as Gross Domestic Product.
 - A tag is a short label that describes a series, such as `"usa"` for its geography or `"nsa"` for not seasonally adjusted.
 
-Each endpoint of the FRED API answers one kind of request. For example, the `fred/series/observations` endpoint returns the observations of one series. FredAPI calls 36 endpoints: the 31 endpoints of version 1, the 4 endpoints of the Maps API, which returns data by region, and the `fred/v2/release/observations` endpoint of version 2.
+Each endpoint of the FRED API answers one kind of request. For example, the `fred/series/observations` endpoint returns the observations of one series. FredSDK calls 36 endpoints: the 31 endpoints of version 1, the 4 endpoints of the Maps API, which returns data by region, and the `fred/v2/release/observations` endpoint of version 2.
 
 ## Installation
 
-Install FredAPI from its GitHub repository:
+Install FredSDK from its GitHub repository:
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/varnerlab/fred-sdk.git")
+Pkg.add(url = "https://github.com/varnerlab/FredSDK.jl.git")
 ```
 
 ## Example
@@ -28,7 +28,7 @@ Pkg.add(url = "https://github.com/varnerlab/fred-sdk.git")
 We'll fetch the observations of the real gross national product, the series `"GNPCA"`, as a `DataFrame`. You need a FRED API key in a configuration file, as described in [Getting started](getting_started.md).
 
 ```julia
-using FredAPI
+using FredSDK
 
 connection = read_configuration("conf/Configuration.toml");
 model = MyFredSeriesObservationsEndpointModel(apikey = connection["apikey"], series_id = "GNPCA");

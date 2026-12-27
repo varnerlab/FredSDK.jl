@@ -1,4 +1,4 @@
-module FredAPI
+module FredSDK
 
     # load external packages -
     import HTTP # make the HTTP calls to FRED, and encode text for a URL

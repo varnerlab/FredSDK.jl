@@ -7,7 +7,7 @@
 # The script reads your FRED API key from the FRED_API_KEY environment variable when it is set,
 # and from conf/Configuration.toml otherwise.
 # =============================================================================
-using FredAPI
+using FredSDK
 import JSON
 
 # load example_models: the example model of each endpoint, and the name of its fixture -

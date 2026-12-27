@@ -6,7 +6,7 @@ You need a FRED API key to call the FRED API. Create a free FRED account, then r
 
 ## The configuration file
 
-FredAPI reads your key from a configuration file. Create the file `conf/Configuration.toml` in your project folder, with these lines, and paste your key between the quotes on the `apikey` line:
+FredSDK reads your key from a configuration file. Create the file `conf/Configuration.toml` in your project folder, with these lines, and paste your key between the quotes on the `apikey` line:
 
 ```toml
 [connection]
@@ -19,7 +19,7 @@ The package repository holds the same lines in `conf/Configuration-template.toml
 Read the configuration file with `read_configuration`, which returns a dictionary with the keys `"apikey"` and `"baseurl"`:
 
 ```julia
-using FredAPI
+using FredSDK
 
 connection = read_configuration("conf/Configuration.toml");
 apikey = connection["apikey"];

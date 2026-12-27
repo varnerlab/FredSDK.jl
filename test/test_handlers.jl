@@ -196,12 +196,12 @@ tbl = process_observations_response_dataframe(MyFredSeriesObservationsEndpointMo
 @test eltype(tbl.value) == Union{Missing,Float64}
 
 # the private helpers -
-@test ismissing(FredAPI._parse_value("."))
-@test FredAPI._parse_value("3.65") == 3.65
-@test FredAPI._value_or_missing(Dict{String,Any}("a" => 1), "a") == 1
-@test ismissing(FredAPI._value_or_missing(Dict{String,Any}("a" => 1), "b"))
-@test ismissing(FredAPI._value_or_missing(Dict{String,Any}("a" => nothing), "a"))
-@test FredAPI._value_or_missing(Dict{String,Any}("a" => ""), "a") == ""
+@test ismissing(FredSDK._parse_value("."))
+@test FredSDK._parse_value("3.65") == 3.65
+@test FredSDK._value_or_missing(Dict{String,Any}("a" => 1), "a") == 1
+@test ismissing(FredSDK._value_or_missing(Dict{String,Any}("a" => 1), "b"))
+@test ismissing(FredSDK._value_or_missing(Dict{String,Any}("a" => nothing), "a"))
+@test FredSDK._value_or_missing(Dict{String,Any}("a" => ""), "a") == ""
 
 # the table handlers for release tables, maps, and version 2: the fixtures hold nested records, so each handler gets its own first-row checks -
 release_tables_columns = [:element_id, :parent_id, :series_id, :type, :name, :line, :level];
@@ -322,9 +322,9 @@ tbl = process_release_observations_response_dataframe(model_of["fred_v2_release_
 @test tbl.value[2] == 4.5
 
 # the private helpers -
-@test FredAPI._to_int(5) == 5
-@test FredAPI._to_int("5") == 5
-@test_throws ArgumentError FredAPI._to_int(5.5)
+@test FredSDK._to_int(5) == 5
+@test FredSDK._to_int("5") == 5
+@test_throws ArgumentError FredSDK._to_int(5.5)
 
 # every element that appears in a children list also appears in the release table -
 body = read(joinpath(fixtures_dir, "fred_release_tables.json"), String);
@@ -356,4 +356,4 @@ tbl = process_maps_series_data_response_dataframe(model_of["geofred_series_data"
 body = "{\"series\": [{\"series_id\": \"S\", \"observations\": [{\"date\": \"2025-01-01\"}]}]}";
 tbl = process_release_observations_response_dataframe(model_of["fred_v2_release_observations"], body);
 @test ismissing(tbl.value[1])
-@test ismissing(FredAPI._to_float(missing))
+@test ismissing(FredSDK._to_float(missing))

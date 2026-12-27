@@ -81,7 +81,7 @@ let
     @test length(MOCK_REQUEST_LOG) == 1
     @test haskey(MOCK_REQUEST_LOG[1], "authorization") == false
     @test occursin("api_key=" * KEY, MOCK_REQUEST_LOG[1]["request-target"]) == true
-    @test MOCK_REQUEST_LOG[1]["user-agent"] == "FredAPI.jl"
+    @test MOCK_REQUEST_LOG[1]["user-agent"] == "FredSDK.jl"
     @test MOCK_REQUEST_LOG[1]["accept"] == "application/json"
 end
 
@@ -104,8 +104,8 @@ stop_mock_server(server);
 model_types = subtypes(AbstractFredEndpointModel);
 @test length(model_types) == 36
 for T in model_types
-    @test FredAPI._default_handler_process_fred_response(T, "{}") isa AbstractDict
+    @test FredSDK._default_handler_process_fred_response(T, "{}") isa AbstractDict
 end
 # a model type that has no entry in the default handler gets nothing -
 struct MyUnknownTestEndpointModel <: AbstractFredEndpointModel end
-@test isnothing(FredAPI._default_handler_process_fred_response(MyUnknownTestEndpointModel, "{}"))
+@test isnothing(FredSDK._default_handler_process_fred_response(MyUnknownTestEndpointModel, "{}"))

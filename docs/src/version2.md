@@ -1,6 +1,6 @@
 # Version 2
 
-FredAPI calls one endpoint of version 2 of the FRED API, `fred/v2/release/observations`. Version 2 uses the same four steps as version 1, with two differences:
+FredSDK calls one endpoint of version 2 of the FRED API, `fred/v2/release/observations`. Version 2 uses the same four steps as version 1, with two differences:
 
 - Version 2 reads the API key from the `Authorization: Bearer` header of the request, not from the URL. `url` puts the key in the URL, as in version 1, and `api` moves the key from the URL into the header.
 - Version 2 moves to the next page of results with the `next_cursor` value of the previous response, in place of `offset`. The [Paging](paging.md) page shows how to follow `next_cursor`.

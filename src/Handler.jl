@@ -813,7 +813,7 @@ Private helper. It reads the value of a key from one record of a FRED response.
 
 ### Example
 ```julia
-notes = FredAPI._value_or_missing(Dict("name" => "GDP"), "notes"); # missing
+notes = FredSDK._value_or_missing(Dict("name" => "GDP"), "notes"); # missing
 ```
 """
 function _value_or_missing(record, key::String)
@@ -849,7 +849,7 @@ Private helper. It converts the text value of an observation to a number.
 
 ### Example
 ```julia
-value = FredAPI._parse_value("3.65"); # 3.65
+value = FredSDK._parse_value("3.65"); # 3.65
 ```
 """
 function _parse_value(text::String)::Union{Missing,Float64}
@@ -880,7 +880,7 @@ FRED sends these fields as numbers in some records and as text in others.
 
 ### Example
 ```julia
-level = FredAPI._to_int("2"); # 2
+level = FredSDK._to_int("2"); # 2
 ```
 """
 function _to_int(x)::Int64
@@ -916,7 +916,7 @@ FRED sends a value as text in some endpoints and as a number in others.
 
 ### Example
 ```julia
-value = FredAPI._to_float(35544); # 35544.0
+value = FredSDK._to_float(35544); # 35544.0
 ```
 """
 function _to_float(x)::Union{Missing,Float64}
@@ -964,7 +964,7 @@ When `data` is a list of records instead, `holder["date"]` is the period of each
 
 ### Example
 ```julia
-period_pairs = FredAPI._collect_period_records(Dict("data" => Dict("2012-01-01" => [Dict("code" => "01")])));
+period_pairs = FredSDK._collect_period_records(Dict("data" => Dict("2012-01-01" => [Dict("code" => "01")])));
 ```
 """
 function _collect_period_records(holder)::Vector{Tuple{String,Any}}
@@ -1008,7 +1008,7 @@ The function looks up the parsing function for the endpoint model type, and call
 
 ### Example
 ```julia
-parsed = FredAPI._default_handler_process_fred_response(MyFredSeriesEndpointModel, "{}");
+parsed = FredSDK._default_handler_process_fred_response(MyFredSeriesEndpointModel, "{}");
 ```
 """
 function _default_handler_process_fred_response(model::Type{T},
