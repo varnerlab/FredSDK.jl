@@ -4,6 +4,8 @@ FredSDK is a Julia package that calls the 36 endpoints of the FRED (Federal Rese
 
 This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. By using FredSDK, you agree to the [FRED® API Terms of Use](https://fred.stlouisfed.org/docs/api/terms_of_use.html).
 
+[FredData.jl](https://github.com/micahjsmith/FredData.jl) and [FredApi.jl](https://github.com/markushhh/FredApi.jl) also let you retrieve FRED series. Choose FredSDK if you want to use the same endpoint model approach for series, regional maps and observations across an entire release.
+
 ## Installation
 
 In a Julia 1.10 or later project, run
@@ -38,6 +40,22 @@ model = MyFredSeriesObservationsEndpointModel(apikey = connection["apikey"], ser
 request_url = url(connection["baseurl"], model);
 observations = api(MyFredSeriesObservationsEndpointModel, request_url; handler = process_observations_response_dataframe);
 first(observations, 3)
+```
+
+## Using multiple SDKs
+
+The Varnerlab SDKs deliberately use the same names for common operations. Each module defines its own `url` and `api` functions. When you use several SDKs together, `import` the modules and qualify each call so Julia knows which function to use.
+
+This example builds two request URLs without sending either request. The FRED key is a placeholder. Keep URLs containing a real key private.
+
+```julia
+import AlpacaSDK, FredSDK
+
+clock = AlpacaSDK.MyClockEndpointModel()
+AlpacaSDK.url("https://paper-api.alpaca.markets/v2", clock)
+
+series = FredSDK.MyFredSeriesEndpointModel(apikey = "example", series_id = "GDP")
+FredSDK.url("https://api.stlouisfed.org", series)
 ```
 
 ## Documentation and license
