@@ -12,7 +12,7 @@ In a Julia 1.10 or later project, run
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/varnerlab/FredSDK.jl.git")
+Pkg.add("FredSDK")
 ```
 
 If you previously installed this project as `FredAPI`, remove that dependency from your environment before adding `FredSDK`. Update `using FredAPI` to `using FredSDK` and change any `FredAPI.` prefixes to `FredSDK.`. To keep the old import while migrating, pin the [pre-rename revision](https://github.com/varnerlab/FredSDK.jl/tree/1ee776e2b2c3ce53b1205c8e2ddce7bb27ab8fc8) with `rev = "1ee776e2b2c3ce53b1205c8e2ddce7bb27ab8fc8"` in the URL-based install command.

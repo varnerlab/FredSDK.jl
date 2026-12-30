@@ -20,7 +20,7 @@ Install FredSDK from its GitHub repository:
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/varnerlab/FredSDK.jl.git")
+Pkg.add("FredSDK")
 ```
 
 ## Example
