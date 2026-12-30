@@ -16,7 +16,7 @@ Each endpoint of the FRED API answers one kind of request. For example, the `fre
 
 ## Installation
 
-Install FredSDK from its GitHub repository:
+To install FredSDK from Julia’s General registry, run
 
 ```julia
 using Pkg
