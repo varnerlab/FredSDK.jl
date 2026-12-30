@@ -1,6 +1,6 @@
 name = "FredSDK"
 uuid = "d9bedd26-f847-4972-b871-e049ba70493b"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Jeffrey Varner"]
 
 [deps]

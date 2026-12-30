@@ -5,6 +5,6 @@ title: "FredSDK.jl: A Julia client for Federal Reserve Economic Data"
 authors:
   - family-names: "Varner"
     given-names: "Jeffrey"
-version: "0.1.0"
+version: "0.1.1"
 repository-code: "https://github.com/varnerlab/FredSDK.jl"
 license: MIT

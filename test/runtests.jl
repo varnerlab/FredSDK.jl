@@ -54,6 +54,8 @@ end
     include("test_handlers.jl")
 end
 
+include("test_mcp.jl")
+
 # the live tests call FRED, so they run only when the FRED_API_KEY environment variable holds a key -
 if (haskey(ENV, "FRED_API_KEY") == true)
     @testset "Live endpoints" begin

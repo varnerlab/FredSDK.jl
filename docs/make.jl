@@ -27,6 +27,7 @@ makedocs(;
     pages = [
         "Home" => "index.md",
         "Getting started" => "getting_started.md",
+        "MCP server" => "mcp.md",
         "Endpoints" => [
             "Categories" => "categories.md",
             "Releases" => "releases.md",

@@ -42,6 +42,12 @@ observations = api(MyFredSeriesObservationsEndpointModel, request_url; handler =
 first(observations, 3)
 ```
 
+## AI assistants
+
+FredSDK includes a read-only Model Context Protocol (MCP) server with 36 tools for FRED data. Ask a connected assistant to find the unemployment rate series and retrieve its last 12 observations.
+
+See the [MCP setup guide](fred-mcp/README.md) for Claude Code, Codex and other stdio hosts.
+
 ## Using multiple SDKs
 
 The Varnerlab SDKs deliberately use the same names for common operations. Each module defines its own `url` and `api` functions. When you use several SDKs together, `import` the modules and qualify each call so Julia knows which function to use.
