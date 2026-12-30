@@ -72,7 +72,8 @@ result_text(response) = response["result"]["content"][1]["text"]
         @test length(unique(paths)) == 36
         # the FredSDK fixtures hold one response for each endpoint path of the package -
         @test Set(fixture_path(path) for path in paths) == Set(joinpath(fixtures, file) for file in readdir(fixtures))
-        @test length(subtypes(D.FredSDK.AbstractFredEndpointModel)) == 36
+        # The network tests add an external mock subtype. Count only models owned by the SDK.
+        @test count(T -> parentmodule(T) === FredSDK, subtypes(FredSDK.AbstractFredEndpointModel)) == 36
 
         server = D.build_fred_server(Dict{String,Any}("baseurl" => "http://127.0.0.1:9", "apikey" => demo_key))
         @test sort(collect(keys(server.tools))) == sort(first.(expected))
