@@ -35,3 +35,7 @@ model = MyFredSeriesObservationsEndpointModel(apikey = connection["apikey"], ser
 request_url = url(connection["baseurl"], model);
 table = api(MyFredSeriesObservationsEndpointModel, request_url; handler = process_observations_response_dataframe);
 ```
+
+## AI assistants
+
+FredSDK includes a read-only Model Context Protocol (MCP) server with 36 tools for FRED data. [Connect an MCP host](mcp.md).

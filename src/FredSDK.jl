@@ -36,4 +36,20 @@ module FredSDK
     include("Handler.jl") # the functions that process the responses
     include("Network.jl") # the HTTP calls
     include("Utility.jl") # helper functions, e.g., loading the configuration
+
+    include(joinpath(@__DIR__, "..", "fred-mcp", "src", "FredMCP.jl"))
+
+    """
+        FredSDK.serve_mcp(; credentials = ..., input = stdin, output = stdout)
+
+    Start the Model Context Protocol server on standard input and output. The tools only read FRED data.
+    Set `FRED_CREDENTIALS` to a TOML file path or use `conf/Configuration.toml` in the working directory.
+    With no credentials the host can still list the available tools.
+    """
+    function serve_mcp(; credentials = get(ENV, "FRED_CREDENTIALS", ""), input::IO = stdin, output::IO = stdout)
+        path = isempty(credentials) ? joinpath("conf", "Configuration.toml") : expanduser(credentials)
+        config = FredMCP.load_server_configuration(path)
+        server = FredMCP.build_fred_server(config)
+        FredMCP.serve(server; input = input, output = output)
+    end
 end
